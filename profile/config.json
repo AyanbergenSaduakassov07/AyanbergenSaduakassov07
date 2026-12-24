@@ -1,0 +1,50 @@
+{
+  "username": "AyanbergenSaduakassov07",
+  "name": "AYAN",
+  "role": "AI engineer building LLM systems for energy, construction and law, where a wrong answer is expensive.",
+  "location": "Astana, Kazakhstan",
+  "about": [
+    { "msg": "feat: Axion, drawings to checked BIM models", "date": "today" },
+    { "msg": "learn: agent control layers and release gates", "date": "this week" },
+    { "msg": "ship: Saidkeep, decisions with cited captions", "date": "this month" },
+    { "msg": "init: independent AI and software engineer", "date": "Nov 2025" }
+  ],
+  "stack": [
+    ["Python", "siPython"], ["TypeScript", "siTypescript"], ["React", "siReact"], ["Node.js", "siNodedotjs"],
+    ["FastAPI", "siFastapi"], ["PostgreSQL", "siPostgresql"], ["SQLite", "siSqlite"], ["Supabase", "siSupabase"],
+    ["Docker", "siDocker"], ["GitHub Actions", "siGithubactions"], ["Next.js", "siNextdotjs"], ["Tailwind CSS", "siTailwindcss"],
+    ["pandas", "siPandas"], ["PyTorch", "siPytorch"], ["Cloudflare", "siCloudflare"], ["Claude", "siAnthropic"]
+  ],
+  "projects": [
+    {
+      "repo": "Axion-Bim-Dev",
+      "desc": "Quality control for building models: IFC audits, IDS and bSI rules, Kazakhstan norm checks, clash detection and BCF.",
+      "lang": "Python",
+      "tags": ["IFC", "BIM", "QA"]
+    },
+    {
+      "repo": "Saidkeep",
+      "desc": "System of record for decisions and commitments. Every claim cites the second it was said. Self-hosted.",
+      "lang": "Python",
+      "tags": ["ASR", "MCP", "self-hosted"]
+    },
+    {
+      "repo": "qazsupply-procurement-os",
+      "desc": "AI procurement, supplier vetting and spend analysis for Kazakhstan. Multi-tenant prototype on synthetic data.",
+      "lang": "Python",
+      "tags": ["LLM", "Postgres", "RLS"]
+    },
+    {
+      "repo": "aegis-ml",
+      "desc": "Self-hostable ML control plane: digest-bound releases, gated approvals and verified deploys.",
+      "lang": "Python",
+      "tags": ["MLOps", "FastAPI", "React"]
+    }
+  ],
+  "links": [
+    { "label": "LinkedIn", "sub": "ayanbergensaduakassov", "url": "https://www.linkedin.com/in/ayanbergensaduakassov", "icon": "in" },
+    { "label": "GitHub", "sub": "AyanbergenSaduakassov07", "url": "https://github.com/AyanbergenSaduakassov07", "icon": "siGithub" },
+    { "label": "Email", "sub": "ayansaduakassov@gmail.com", "url": "mailto:ayansaduakassov@gmail.com", "icon": "mail" },
+    { "label": "Portfolio", "sub": "github.io portfolio", "url": "https://ayanbergensaduakassov07.github.io", "icon": "globe" }
+  ]
+}
