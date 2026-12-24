@@ -12,4 +12,4 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes lit{0%,8%{fill:var(--b)}20%,86%{fill:var(--a)}94%,100%{fill:var(--b)}}
 @keyframes sweep{0%,26%{transform:translateX(-160px);opacity:0}30%{opacity:1}52%{opacity:1}56%,100%{transform:translateX(860px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.sw{display:none}}
-</style><rect x=".5" y=".5" width="1279" height="109" rx="16" fill="#0F1412" stroke="#232C28"/><text x="40" y="56" font-size="28" font-weight="700" fill="#E8EDEA" text-anchor="start">Selected work</text><text x="40" y="86" font-size="14" font-weight="400" fill="#8A9890" text-anchor="start">six repositories. Each card links to the code.</text></svg>
+</style><rect x=".5" y=".5" width="1279" height="109" rx="16" fill="#FFFFFF" stroke="#E3EAF2"/><text x="40" y="56" font-size="28" font-weight="700" fill="#1B2733" text-anchor="start">Selected work</text><text x="40" y="86" font-size="14" font-weight="400" fill="#6B7C8D" text-anchor="start">six repositories. Each card links to the code.</text></svg>

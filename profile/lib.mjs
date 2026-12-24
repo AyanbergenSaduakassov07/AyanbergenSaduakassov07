@@ -6,19 +6,13 @@ import * as simpleIcons from 'simple-icons';
 const require = createRequire(import.meta.url);
 const fontFile = (w) => readFileSync(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff`));
 
-// Calm sage-on-ink palette. ramp: empty -> full. cat: categorical colours for the language grid.
-export const THEMES = {
-  dark: {
-    bg: '#0F1412', border: '#232C28', text: '#E8EDEA', mute: '#8A9890', accent: '#7CC2A6', tile: '#141B18',
-    ramp: ['#1B2420', '#2B4A3F', '#3E7A66', '#5FA88C', '#A6DCC4'],
-    cat: ['#6FB39A', '#7FA3C7', '#C8B38A', '#B58FA8', '#8A9890'], rest: '#2A3430',
-  },
-  light: {
-    bg: '#F6F8F6', border: '#DDE4E0', text: '#16201C', mute: '#5F6D66', accent: '#2B7059', tile: '#EEF2EF',
-    ramp: ['#E5ECE8', '#C4DDD1', '#8FBFA9', '#3F8A6E', '#1F5C47'],
-    cat: ['#2F7A62', '#4C73A0', '#A38A55', '#8A6380', '#7A8A82'], rest: '#D5DDD8',
-  },
+// White cards with sky-blue details. Both modes use the same white palette so the profile stays white.
+const WHITE = {
+  bg: '#FFFFFF', border: '#E3EAF2', text: '#1B2733', mute: '#6B7C8D', accent: '#2F80D1', tile: '#F5F8FC',
+  ramp: ['#EAF1F9', '#CFE2F5', '#9CC6EC', '#5FA3E0', '#2F80D1'],
+  cat: ['#2F80D1', '#6FB1E8', '#9AA9B8', '#1F5FA8', '#B9D6F2'], rest: '#DCE5EE',
 };
+export const THEMES = { dark: WHITE, light: WHITE };
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const mix = (a, b, t) => {
