@@ -6,13 +6,19 @@ import * as simpleIcons from 'simple-icons';
 const require = createRequire(import.meta.url);
 const fontFile = (w) => readFileSync(require.resolve(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff`));
 
-// White cards with sky-blue details. Both modes use the same white palette so the profile stays white.
+// Light mode: white cards with corporate-blue details.
 const WHITE = {
   bg: '#FFFFFF', border: '#DDE6F0', text: '#0B2545', mute: '#5B6F86', accent: '#0A5DAA', tile: '#F4F8FC',
   ramp: ['#E8F0F9', '#C5DBF0', '#85B3DD', '#3D84C6', '#0A5DAA'],
   cat: ['#0A5DAA', '#2FA3DC', '#8FA3B8', '#0B2545', '#B5D3EE'], rest: '#DCE5EE',
 };
-export const THEMES = { dark: WHITE, light: WHITE };
+// Dark mode: card background equals GitHub's dark page (#0D1117) so cards blend in; blue and white details.
+const NIGHT = {
+  bg: '#0D1117', border: '#1F2B3D', text: '#E6EDF3', mute: '#8294AB', accent: '#4DA3F0', tile: '#111925',
+  ramp: ['#161E2B', '#1E3A5C', '#2B6CB0', '#4DA3F0', '#BFE0FF'],
+  cat: ['#4DA3F0', '#8CC6F7', '#8294AB', '#E6EDF3', '#2B6CB0'], rest: '#1B2535',
+};
+export const THEMES = { dark: NIGHT, light: WHITE };
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const mix = (a, b, t) => {
