@@ -8,9 +8,9 @@ const fontFile = (w) => readFileSync(require.resolve(`@fontsource/jetbrains-mono
 
 // White cards with sky-blue details. Both modes use the same white palette so the profile stays white.
 const WHITE = {
-  bg: '#FFFFFF', border: '#E3EAF2', text: '#1B2733', mute: '#6B7C8D', accent: '#2F80D1', tile: '#F5F8FC',
-  ramp: ['#EAF1F9', '#CFE2F5', '#9CC6EC', '#5FA3E0', '#2F80D1'],
-  cat: ['#2F80D1', '#6FB1E8', '#9AA9B8', '#1F5FA8', '#B9D6F2'], rest: '#DCE5EE',
+  bg: '#FFFFFF', border: '#DDE6F0', text: '#0B2545', mute: '#5B6F86', accent: '#0A5DAA', tile: '#F4F8FC',
+  ramp: ['#E8F0F9', '#C5DBF0', '#85B3DD', '#3D84C6', '#0A5DAA'],
+  cat: ['#0A5DAA', '#2FA3DC', '#8FA3B8', '#0B2545', '#B5D3EE'], rest: '#DCE5EE',
 };
 export const THEMES = { dark: WHITE, light: WHITE };
 
