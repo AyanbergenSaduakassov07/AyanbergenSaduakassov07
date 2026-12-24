@@ -4,32 +4,42 @@ export const FULL = 1280;
 export const HALF = 630;
 
 // ---------- 1. Header ----------
-export function header(cfg, th, faceLevels, sample) {
-  const c = new Card(FULL, 420, th, `${cfg.name}, ${cfg.role}`);
+export function header(cfg, th, sample) {
+  const c = new Card(FULL, 400, th, `${cfg.name}, ${cfg.role}`);
   const r7 = ramp7(th), rand = rng(7);
-  const [fx, fy, fp] = [44, 40, 8.5];
-  faceLevels.forEach((row, y) => row.forEach((lv, x) => {
-    c.rect(fx + x * fp, fy + y * fp, 7.4, 7.4, { fill: r7[lv], rx: 2, cls: 'p', delay: (x + y) * 0.03 });
-  }));
   const { cells, cols } = pixelName(cfg.name);
-  const [gx, gy, gp, GC, GR] = [440, 56, 17, 47, 11];
-  const c0 = Math.floor((GC - cols) / 2), r0 = 2;
+  const [gx, gy, gp, GC, GR] = [40, 40, 17, 70, 11];
+  const c0 = 2, r0 = 2;
   for (let y = 0; y < GR; y++) for (let x = 0; x < GC; x++) {
     const on = cells.has(`${x - c0},${y - r0}`);
     const base = r7[Math.floor(rand() ** 2.2 * 4)]; // random contribution graph, mostly pale
     const px = gx + x * gp, py = gy + y * gp;
     if (on) {
-      c.add(`<rect x="${px}" y="${py}" width="14.5" height="14.5" rx="3" fill="${r7[6]}" class="lit" style="--b:${base};--a:${r7[6]};animation-delay:${num(0.9 + (x - c0) * 0.05)}s"/>`);
+      c.add(`<rect x="${px}" y="${py}" width="14.5" height="14.5" rx="3" fill="${r7[6]}" class="lit" style="--b:${base};--a:${r7[6]};animation-delay:${num(0.9 + (x - c0) * 0.06)}s"/>`);
     } else {
       c.rect(px, py, 14.5, 14.5, { fill: base, rx: 3, cls: 'p', delay: rand() * 1.6 });
     }
   }
   c.add(`<defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="${th.text}" stop-opacity="0"/><stop offset=".5" stop-color="${th.text}" stop-opacity=".28"/><stop offset="1" stop-color="${th.text}" stop-opacity="0"/></linearGradient></defs><rect class="sw" x="${gx}" y="${gy}" width="160" height="${GR * gp}" fill="url(#sw)"/>`);
-  const lines = wrap(cfg.role, 20, 790);
-  lines.forEach((l, i) => c.text(gx, 296 + i * 28, l, { size: 20, weight: 700, cls: 'r', delay: 3 + i * 0.2 }));
-  c.text(gx, 296 + lines.length * 28 + 8, cfg.location, { size: 15, fill: th.mute, cls: 'r', delay: 3.4 });
-  c.text(gx, 392, `github.com/${cfg.username}`, { size: 13, fill: th.accent, cls: 'r', delay: 3.6 });
+  const lines = wrap(cfg.role, 22, 1190);
+  lines.forEach((l, i) => c.text(gx, 292 + i * 30, l, { size: 22, weight: 700, cls: 'r', delay: 3 + i * 0.2 }));
+  c.text(gx, 292 + lines.length * 30 + 6, cfg.location, { size: 15, fill: th.mute, cls: 'r', delay: 3.4 });
+  c.text(gx, 366, `github.com/${cfg.username}`, { size: 13, fill: th.accent, cls: 'r', delay: 3.6 });
   return c.sample(sample);
+}
+
+// ---------- Highlights ----------
+export function highlights(cfg, th) {
+  const c = new Card(FULL, 190, th, 'Highlights: ' + cfg.highlights.map((h) => `${h[0]} ${h[1]}`).join('; '));
+  c.text(40, 50, '$ cat impact.txt', { size: 15, fill: th.mute });
+  const gap = 16, w = (FULL - 80 - 3 * gap) / 4;
+  cfg.highlights.forEach(([big, label], i) => {
+    const x = 40 + i * (w + gap), d = 0.3 + i * 0.3;
+    c.rect(x, 72, w, 96, { fill: th.tile, rx: 12, stroke: th.border, cls: 'p', delay: d });
+    c.text(x + 20, 112, big, { size: 34, weight: 700, fill: th.accent, cls: 'r', delay: d + 0.2 });
+    wrap(label, 12, w - 40).slice(0, 2).forEach((l, k) => c.text(x + 20, 136 + k * 17, l, { size: 12, fill: th.mute, cls: 'r', delay: d + 0.3 }));
+  });
+  return c;
 }
 
 // ---------- 2. About (git log --graph) ----------
@@ -63,6 +73,37 @@ export function stack(cfg, th) {
     c.add('</g>');
   });
   return c;
+}
+
+// ---------- Monthly + weekday rhythm ----------
+export function monthly(cfg, th, data, sample) {
+  const c = new Card(HALF, 360, th, 'Contributions per month, past year');
+  c.text(32, 46, '$ git log --by-month', { size: 15, fill: th.mute });
+  c.text(32, 68, 'one square is a tenth of the busiest month', { size: 12, fill: th.mute });
+  const by = {};
+  data.days.forEach((d) => { by[d.date.slice(0, 7)] = (by[d.date.slice(0, 7)] ?? 0) + d.count; });
+  const months = Object.entries(by).slice(-12), max = Math.max(...months.map((m) => m[1]), 1), colW = (HALF - 64) / 12;
+  months.forEach(([k, v], i) => {
+    const n = v ? Math.max(1, Math.round((v / max) * 10)) : 0, x = 32 + i * colW + (colW - 30) / 2;
+    for (let b = 0; b < n; b++) c.rect(x, 300 - (b + 1) * 20, 30, 16, { fill: th.ramp[1 + Math.min(3, Math.floor((b / 10) * 4))], rx: 4, cls: 'd', delay: 0.2 + i * 0.12 + b * 0.05 });
+    c.text(x + 15, 326, MON[+k.slice(5) - 1], { size: 11, fill: th.mute, anchor: 'middle' });
+  });
+  return c.sample(sample);
+}
+export function weekdays(cfg, th, data, sample) {
+  const c = new Card(HALF, 360, th, 'Contributions by weekday, past year');
+  c.text(32, 46, '$ git log --by-weekday', { size: 15, fill: th.mute });
+  c.text(32, 68, 'the busiest weekday lights up', { size: 12, fill: th.mute });
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], tot = Array(7).fill(0);
+  data.days.forEach((d) => { tot[d.weekday] += d.count; });
+  const max = Math.max(...tot, 1), top = tot.indexOf(max);
+  names.forEach((nm, i) => {
+    const y = 102 + i * 34, n = Math.round((tot[i] / max) * 16);
+    c.text(32, y + 12, nm, { size: 13, fill: i === top ? th.accent : th.mute });
+    for (let b = 0; b < n; b++) c.rect(80 + b * 20, y, 16, 16, { fill: i === top ? th.accent : th.ramp[2], rx: 4, cls: 'p', delay: 0.2 + i * 0.2 + b * 0.04 });
+    c.text(HALF - 32, y + 12, fmt(tot[i]), { size: 13, anchor: 'end', cls: 'r', delay: 1 + i * 0.2 });
+  });
+  return c.sample(sample);
 }
 
 // ---------- 4. Stats towers ----------
@@ -112,7 +153,7 @@ export function languages(cfg, th, data, sample) {
 }
 
 // ---------- 6. Streak ----------
-const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dayLabel = (iso) => `${MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
 export function streaks(days) {
   let best = { len: 0, end: -1 }, run = 0;
@@ -162,7 +203,7 @@ export function streak(cfg, th, data, sample) {
 export function projectsHeading(cfg, th) {
   const c = new Card(FULL, 110, th, 'Selected projects');
   c.text(40, 56, 'Selected work', { size: 28, weight: 700 });
-  c.text(40, 86, 'four repositories. Each card links to the code.', { size: 14, fill: th.mute });
+  c.text(40, 86, 'six repositories. Each card links to the code.', { size: 14, fill: th.mute });
   return c;
 }
 export function project(cfg, th, p) {

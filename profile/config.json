@@ -1,50 +1,203 @@
 {
   "username": "AyanbergenSaduakassov07",
   "name": "AYAN",
-  "role": "AI engineer building LLM systems for energy, construction and law, where a wrong answer is expensive.",
+  "role": "Applied AI and forward-deployed engineer for civil and industrial systems.",
   "location": "Astana, Kazakhstan",
   "about": [
-    { "msg": "feat: Axion, drawings to checked BIM models", "date": "today" },
-    { "msg": "learn: agent control layers and release gates", "date": "this week" },
-    { "msg": "ship: Saidkeep, decisions with cited captions", "date": "this month" },
-    { "msg": "init: independent AI and software engineer", "date": "Nov 2025" }
+    {
+      "msg": "feat: Axion, hash-certified IFC audits",
+      "date": "2026 - now"
+    },
+    {
+      "msg": "ship: legal RAG, 3,350+ articles of law",
+      "date": "2025 - now"
+    },
+    {
+      "msg": "ship: 8+ in-house AI apps at KMG",
+      "date": "Jul - Sep 2026"
+    },
+    {
+      "msg": "feat: RAG agents cut document work 60%",
+      "date": "Nov 2025 - now"
+    },
+    {
+      "msg": "init: R&D intern, KazTransOil",
+      "date": "Jun - Aug 2025"
+    },
+    {
+      "msg": "init: B.Eng Civil Engineering, Cardiff",
+      "date": "2025 - 2029"
+    }
   ],
   "stack": [
-    ["Python", "siPython"], ["TypeScript", "siTypescript"], ["React", "siReact"], ["Node.js", "siNodedotjs"],
-    ["FastAPI", "siFastapi"], ["PostgreSQL", "siPostgresql"], ["SQLite", "siSqlite"], ["Supabase", "siSupabase"],
-    ["Docker", "siDocker"], ["GitHub Actions", "siGithubactions"], ["Next.js", "siNextdotjs"], ["Tailwind CSS", "siTailwindcss"],
-    ["pandas", "siPandas"], ["PyTorch", "siPytorch"], ["Cloudflare", "siCloudflare"], ["Claude", "siAnthropic"]
+    [
+      "Python",
+      "siPython"
+    ],
+    [
+      "TypeScript",
+      "siTypescript"
+    ],
+    [
+      "React",
+      "siReact"
+    ],
+    [
+      "Node.js",
+      "siNodedotjs"
+    ],
+    [
+      "FastAPI",
+      "siFastapi"
+    ],
+    [
+      "PostgreSQL",
+      "siPostgresql"
+    ],
+    [
+      "SQLite",
+      "siSqlite"
+    ],
+    [
+      "Supabase",
+      "siSupabase"
+    ],
+    [
+      "Docker",
+      "siDocker"
+    ],
+    [
+      "GitHub Actions",
+      "siGithubactions"
+    ],
+    [
+      "Next.js",
+      "siNextdotjs"
+    ],
+    [
+      "Tailwind CSS",
+      "siTailwindcss"
+    ],
+    [
+      "pandas",
+      "siPandas"
+    ],
+    [
+      "PyTorch",
+      "siPytorch"
+    ],
+    [
+      "Cloudflare",
+      "siCloudflare"
+    ],
+    [
+      "Claude",
+      "siAnthropic"
+    ]
   ],
   "projects": [
     {
       "repo": "Axion-Bim-Dev",
-      "desc": "Quality control for building models: IFC audits, IDS and bSI rules, Kazakhstan norm checks, clash detection and BCF.",
+      "desc": "BIM quality control: 58 buildingSMART rules, IDS checks, clash detection and BCF issues for Revit. Piloting with KazTransOil.",
       "lang": "Python",
-      "tags": ["IFC", "BIM", "QA"]
+      "tags": [
+        "IFC",
+        "IDS",
+        "MCP"
+      ]
     },
     {
       "repo": "Saidkeep",
       "desc": "System of record for decisions and commitments. Every claim cites the second it was said. Self-hosted.",
       "lang": "Python",
-      "tags": ["ASR", "MCP", "self-hosted"]
+      "tags": [
+        "Whisper",
+        "MCP",
+        "self-hosted"
+      ]
     },
     {
       "repo": "qazsupply-procurement-os",
-      "desc": "AI procurement, supplier vetting and spend analysis for Kazakhstan. Multi-tenant prototype on synthetic data.",
+      "desc": "Spend audit, supplier vetting and shipment control with database-enforced multi-tenancy. SQL computes every figure.",
       "lang": "Python",
-      "tags": ["LLM", "Postgres", "RLS"]
+      "tags": [
+        "FastAPI",
+        "Postgres",
+        "RLS"
+      ]
     },
     {
       "repo": "aegis-ml",
       "desc": "Self-hostable ML control plane: digest-bound releases, gated approvals and verified deploys.",
       "lang": "Python",
-      "tags": ["MLOps", "FastAPI", "React"]
+      "tags": [
+        "MLOps",
+        "FastAPI",
+        "React"
+      ]
+    },
+    {
+      "repo": "ledgerforge",
+      "desc": "RL environment for financial-audit agents: injected faults, an independent auditor and separate scoring.",
+      "lang": "Python",
+      "tags": [
+        "RL",
+        "evals",
+        "Docker"
+      ]
+    },
+    {
+      "repo": "volve-hybrid-forecast",
+      "desc": "Physics-informed LSTM on Equinor's Volve data: RMSE down 89% vs a decline-curve baseline, with P10/P90 bands.",
+      "lang": "Jupyter Notebook",
+      "tags": [
+        "PyTorch",
+        "forecasting"
+      ]
     }
   ],
   "links": [
-    { "label": "LinkedIn", "sub": "ayanbergensaduakassov", "url": "https://www.linkedin.com/in/ayanbergensaduakassov", "icon": "in" },
-    { "label": "GitHub", "sub": "AyanbergenSaduakassov07", "url": "https://github.com/AyanbergenSaduakassov07", "icon": "siGithub" },
-    { "label": "Email", "sub": "ayansaduakassov@gmail.com", "url": "mailto:ayansaduakassov@gmail.com", "icon": "mail" },
-    { "label": "Portfolio", "sub": "github.io portfolio", "url": "https://ayanbergensaduakassov07.github.io", "icon": "globe" }
+    {
+      "label": "LinkedIn",
+      "sub": "ayanbergensaduakassov",
+      "url": "https://www.linkedin.com/in/ayanbergensaduakassov",
+      "icon": "in"
+    },
+    {
+      "label": "GitHub",
+      "sub": "AyanbergenSaduakassov07",
+      "url": "https://github.com/AyanbergenSaduakassov07",
+      "icon": "siGithub"
+    },
+    {
+      "label": "Email",
+      "sub": "ayansaduakassov@gmail.com",
+      "url": "mailto:ayansaduakassov@gmail.com",
+      "icon": "mail"
+    },
+    {
+      "label": "Portfolio",
+      "sub": "github.io portfolio",
+      "url": "https://ayanbergensaduakassov07.github.io",
+      "icon": "globe"
+    }
+  ],
+  "highlights": [
+    [
+      "1,698",
+      "automated tests in Axion BIM, plus 52 end-to-end"
+    ],
+    [
+      "87.3%",
+      "recall@10 on a hand-verified legal golden set"
+    ],
+    [
+      "12,242",
+      "clashes found across six models in 112 seconds"
+    ],
+    [
+      "89%",
+      "lower forecast RMSE than a decline-curve baseline"
+    ]
   ]
 }

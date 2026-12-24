@@ -1,7 +1,6 @@
 // Draws every card (light + dark) into profile/cards/ and writes README.md.
 // Usage: node profile/render.mjs [--preview <dir>]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import sharp from 'sharp';
 import { THEMES, rng } from './lib.mjs';
 import * as K from './cards.mjs';
 
@@ -24,31 +23,15 @@ function sampleData() {
 }
 const data = sample ? sampleData() : JSON.parse(readFileSync(dataFile, 'utf8'));
 
-/** 40x40 face grid, shade levels 0..6 per theme (0 = empty background). */
-async function faceGrids() {
-  const { data: px } = await sharp(here('./avatar.jpg').pathname)
-    .resize(40, 40, { fit: 'cover', position: sharp.strategy.attention }).greyscale().normalise().raw().toBuffer({ resolveWithObject: true });
-  const top = Array.from(px.subarray(0, 80)).sort((a, b) => a - b); // top two rows = backdrop
-  const bg = top[top.length >> 1];
-  const grid = (flip) => Array.from({ length: 40 }, (_, y) => Array.from({ length: 40 }, (_, x) => {
-    const l = px[y * 40 + x];
-    if (Math.abs(l - bg) < 30) return 0;
-    const v = flip ? l : 255 - l; // dark theme: lighter = stronger. light theme: darker = stronger.
-    return 1 + Math.min(5, Math.floor((v / 256) * 6));
-  }));
-  const out = { dark: grid(true), light: grid(false) };
-  const empty = out.dark.flat().filter((v) => v === 0).length / 1600;
-  console.log(`Face grid: bg luminance ${bg}, ${(empty * 100).toFixed(0)}% empty squares`);
-  return out;
-}
-
-const face = await faceGrids();
 const builders = {
-  header: (th, t) => K.header({ ...cfg }, th, face[t], sample),
+  header: (th) => K.header(cfg, th, sample),
+  highlights: (th) => K.highlights(cfg, th),
   about: (th) => K.about(cfg, th),
   stack: (th) => K.stack(cfg, th),
   stats: (th) => K.stats(cfg, th, data, sample),
   languages: (th) => K.languages(cfg, th, data, sample),
+  monthly: (th) => K.monthly(cfg, th, data, sample),
+  weekdays: (th) => K.weekdays(cfg, th, data, sample),
   streak: (th) => K.streak(cfg, th, data, sample),
   'projects-heading': (th) => K.projectsHeading(cfg, th),
   ...Object.fromEntries(cfg.projects.map((p, i) => [`project-${i}`, (th) => K.project(cfg, th, p)])),
@@ -74,12 +57,15 @@ const md = [
   `<div align="center">`, '',
   pic('header', `${cfg.name}: ${cfg.role} ${cfg.location}`, '100%'), '',
   pic('about', 'About me as a git log, newest commit first', '100%'), '',
+  pic('highlights', 'Highlights: ' + cfg.highlights.map((h) => h.join(' ')).join('; '), '100%'), '',
   pic('stack', `Tech stack: ${cfg.stack.map((s) => s[0]).join(', ')}`, '100%'), '',
   pic('stats', 'Activity towers: commits, pull requests, issues, stars, repositories', '49%') + ' ' +
     pic('languages', 'Language mix across public repositories', '49%'), '',
+  pic('monthly', 'Contributions per month over the past year', '49%') + ' ' +
+    pic('weekdays', 'Contributions by weekday over the past year', '49%'), '',
   pic('streak', 'Contribution calendar for the past year with the longest streak highlighted', '100%'), '',
   pic('projects-heading', 'Selected work', '100%'), '',
-  ...[0, 2].map((i) => cfg.projects.slice(i, i + 2).map((p, j) =>
+  ...[0, 2, 4].map((i) => cfg.projects.slice(i, i + 2).map((p, j) =>
     `<a href="${gh}/${p.repo}">${pic(`project-${i + j}`, `${p.repo}: ${p.desc}`, '49%')}</a>`).join(' ') + '\n'),
   cfg.links.map((l, i) => `<a href="${l.url}">${pic(`link-${i}`, `${l.label}: ${l.sub}`, '23%')}</a>`).join(' '), '',
   pic('footer', 'git push origin main. Everything up-to-date.', '100%'), '',
