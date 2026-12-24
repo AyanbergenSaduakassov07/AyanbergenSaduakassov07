@@ -9,6 +9,9 @@ on:
       - "!profile/cards/**"
 permissions:
   contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest

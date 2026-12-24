@@ -48,9 +48,10 @@ for (const [name, build] of Object.entries(builders)) {
 }
 
 // ---------- README ----------
+const ver = Date.now().toString(36); // new URL per render so GitHub's image cache refetches
 const pic = (name, alt, width) => {
   const p = `profile/cards/${name}`;
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${p}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${p}-light.svg"><img src="${p}-dark.svg" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"></picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${p}-dark.svg?v=${ver}"><source media="(prefers-color-scheme: light)" srcset="${p}-light.svg?v=${ver}"><img src="${p}-dark.svg?v=${ver}" alt="${alt.replace(/"/g, '&quot;')}" width="${width}"></picture>`;
 };
 const gh = `https://github.com/${cfg.username}`;
 const md = [
@@ -79,7 +80,7 @@ if (pv > 0) {
   const dir = process.argv[pv + 1];
   mkdirSync(dir, { recursive: true });
   const body = (t) => md.replace(/<picture>.*?<\/picture>/g, (m) => m.replace(/<picture>.*?(<img src=")[^"]*(" alt="[^"]*" width="[^"]*">)<\/picture>/, (_, a, b) => {
-    const name = /srcset="profile\/cards\/([^"]*)-dark\.svg"/.exec(m)[1];
+    const name = /srcset="profile\/cards\/([^"?]*)-dark\.svg/.exec(m)[1];
     return `${a}/profile/cards/${name}-${t}.svg${b}`;
   })).replace(/<div align="center">|<\/div>/g, '');
   const col = (t, bg, fg) => `<section style="background:${bg};color:${fg};padding:24px"><h2 style="font:600 14px system-ui;margin:0 0 12px">${t} mode, 830px README width</h2><div style="width:830px;margin:auto;text-align:center">${body(t)}</div></section>`;
